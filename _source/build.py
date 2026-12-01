@@ -98,7 +98,7 @@ def plot():
       <g class="axes">{grid}{xt}<text x="{x0-8}" y="12" text-anchor="end">cites</text></g>
       <g>{"".join(dots)}</g>
     </svg>
-    <figcaption id="plotcap" class="mono">Each dot is one of the {len(PUBS)} papers, by year and Google Scholar citations ({READ}). Filled: the {n_first} I led as first author.</figcaption>'''
+    <figcaption id="plotcap" class="mono">Each dot is one paper, by year and Google Scholar citations ({READ}). Filled: papers I led as first author.</figcaption>'''
 
 
 def shot(img, title, text, alt, href=None, cls=""):
@@ -127,7 +127,7 @@ for i, key in enumerate(THEMES, 1):
     top = sorted([p for p in PUBS if p[5] == key], key=lambda p: (-p[7], -p[3]))[:3]
     lis = "".join(f'<li><a href="{e(link(p))}" rel="noopener">{e(p[0])}</a><span class="mono">{p[3]}{" &middot; " + str(p[7]) + " cit." if p[7] else ""}</span></li>' for p in top)
     themes += f'''<article class="theme" id="t-{key}">
-      <p class="tn mono">0{i} <span>{n} papers</span></p>
+      <p class="tn mono">0{i}</p>
       <h3>{name}</h3>
       <p>{text}</p>
       <ul>{lis}</ul>
@@ -165,7 +165,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md. Samiul Alom</title>
-<meta name="description" content="Md. Samiul Alom, researcher and software engineer in Dhaka. Explainable machine learning for health records, medical and plant images and Bangla text; {len(PUBS)} published papers; software in daily use.">
+<meta name="description" content="Md. Samiul Alom, researcher and software engineer in Dhaka. Explainable machine learning for health records, medical and plant images and Bangla text; software in daily use.">
 <meta property="og:title" content="Md. Samiul Alom">
 <meta property="og:description" content="Explainable models, built into working software.">
 <meta property="og:type" content="profile">
@@ -177,7 +177,7 @@ page = f'''<!doctype html>
 <meta property="og:site_name" content="Md. Samiul Alom">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Md. Samiul Alom">
-<meta name="twitter:description" content="Explainable models, built into working software. {len(PUBS)} papers on health records, medical and plant images and Bangla text.">
+<meta name="twitter:description" content="Explainable models, built into working software. Papers on health records, medical and plant images and Bangla text.">
 <meta name="twitter:image" content="{SITE_URL}assets/share-card.png">
 <script type="application/ld+json">{LDJSON}</script>
 <link rel="canonical" href="{SITE_URL}">
@@ -219,10 +219,8 @@ page = f'''<!doctype html>
     <dl class="ledger">
       <div><dt>Citations</dt><dd>{CITATIONS}</dd></div>
       <div><dt>h-index</dt><dd>{H_INDEX}</dd></div>
-      <div><dt>Published papers</dt><dd>{len(PUBS)}<span class="sub2 mono">{len(journals)} journal &middot; {len(confs)} conference &middot; {n_first} first-author</span></dd></div>
-      <div><dt>Journal quartiles</dt><dd class="qd">{quart}</dd></div>
     </dl>
-    <p class="src mono">Citations and h-index from Google Scholar, read {READ}. Quartiles: SJR, as shown on the Scholar profile.</p>
+    <p class="src mono">Citations and h-index from Google Scholar, read {READ}.</p>
     <figure class="plot">{plot()}</figure>
   </div>
 </section>
@@ -303,7 +301,7 @@ page = f'''<!doctype html>
     </div>
     <div class="job">
       <h3>Research code <span class="mono cnt">public on GitHub</span></h3>
-      <p class="prose">Notebooks and code for eight published papers, also linked from their entries in the <a href="#publications">publication list</a>.</p>
+      <p class="prose">Notebooks and code for my published papers, also linked from their entries in the <a href="#publications">publication list</a>.</p>
       <ul class="dir mono">{repos}</ul>
     </div>
   </div>
@@ -312,7 +310,7 @@ page = f'''<!doctype html>
 <section class="panel" id="publications" aria-labelledby="h-pubs">
   <div class="col">
     <h2 id="h-pubs">Publications</h2>
-    <p class="note mono"><span class="fa" aria-hidden="true">&#9632;</span> first author &middot; citations from Google Scholar, {READ} &middot; {n_doi} of {len(PUBS)} link to a DOI, the rest to Scholar</p>
+    <p class="note mono"><span class="fa" aria-hidden="true">&#9632;</span> first author &middot; citations from Google Scholar, {READ} &middot; titles link to the DOI, or to Scholar where there is none</p>
     <div class="filters mono" role="group" aria-label="Filter publications" hidden>
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="first" aria-pressed="false">First author</button>
@@ -325,7 +323,7 @@ page = f'''<!doctype html>
     <ol class="biblio" id="jlist">{"".join(item(p) for p in journals)}</ol>
     <h3 class="sub">Conference papers <span class="mono cnt">most cited first</span></h3>
     <ol class="biblio" id="clist">{conf_items}</ol>
-    <button type="button" class="more mono" id="showall" hidden>Show all {len(confs)} conference papers</button>
+    <button type="button" class="more mono" id="showall" hidden>Show all conference papers</button>
   </div>
 </section>
 

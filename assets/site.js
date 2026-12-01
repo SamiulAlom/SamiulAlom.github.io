@@ -44,7 +44,7 @@
         h.hidden = empty;
         list.hidden = empty;
       });
-      status.textContent = f === 'all' ? '' : (shown ? shown + (shown === 1 ? ' paper' : ' papers') + ' shown' : 'No papers match this filter.');
+      status.textContent = (f === 'all' || shown) ? '' : 'No papers match this filter.';
     });
   }
 
