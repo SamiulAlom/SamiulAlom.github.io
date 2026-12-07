@@ -1,13 +1,13 @@
 {
- "read": "2026-11-30",
- "citations": 72,
+ "read": "2026-12-07",
+ "citations": 74,
  "h_index": 5,
- "i10_index": 1,
+ "i10_index": 2,
  "cites": {
   "Boosted Forest Soft Ensemble of XGBoost, Gradient Boosting, and Random Forest with Explainable AI for Thyroid Cancer Recurrence Prediction": 13,
+  "Extracting Disaster Insights from Bangla News Using Text Categorization": 10,
   "Enhanced Heart Disease Prediction Using Advanced Classifiers and Ensemble Learning Techniques": 9,
   "Multiclass Detection of Misogynistic Bangla Text from YouTube Using Transformer-Based Models": 9,
-  "Extracting Disaster Insights from Bangla News Using Text Categorization": 8,
   "Enhancing Sleep Disorder Diagnosis with a Machine Learning Approach Using Ensemble Neural Networks": 8,
   "Stroke Prediction Using Ensemble Machine and Deep Learning Models": 5,
   "Recognition of Data Breach Method from Story Using Advanced Deep Learning": 5,
