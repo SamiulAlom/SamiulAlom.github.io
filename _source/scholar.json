@@ -1,6 +1,6 @@
 {
- "read": "2026-12-07",
- "citations": 74,
+ "read": "2026-12-17",
+ "citations": 75,
  "h_index": 5,
  "i10_index": 2,
  "cites": {
@@ -8,7 +8,7 @@
   "Extracting Disaster Insights from Bangla News Using Text Categorization": 10,
   "Enhanced Heart Disease Prediction Using Advanced Classifiers and Ensemble Learning Techniques": 9,
   "Multiclass Detection of Misogynistic Bangla Text from YouTube Using Transformer-Based Models": 9,
-  "Enhancing Sleep Disorder Diagnosis with a Machine Learning Approach Using Ensemble Neural Networks": 8,
+  "Enhancing Sleep Disorder Diagnosis with a Machine Learning Approach Using Ensemble Neural Networks": 9,
   "Stroke Prediction Using Ensemble Machine and Deep Learning Models": 5,
   "Recognition of Data Breach Method from Story Using Advanced Deep Learning": 5,
   "Federated Machine Learning for Cardiovascular Risk Assessment: A Decentralized XGBoost Approach": 4,
